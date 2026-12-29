@@ -15,6 +15,23 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+    // A fixed key, so that every new build installs over the previous one.
+    signingConfigs {
+        create("app") {
+            storeFile = file("friendschess.jks")
+            storePassword = "friendschess"
+            keyAlias = "app"
+            keyPassword = "friendschess"
+            enableV1Signing = true
+            enableV2Signing = true
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("app")
+        }
+    }
     buildFeatures { compose = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
